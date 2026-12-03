@@ -144,9 +144,8 @@ public abstract class GameActivityBase extends AppCompatActivity {
     private String baseDirectoryRoot;
 
     public String GetGameBaseDirectory() {
-        // Standard path: /storage/emulated/0/Documents/SampMobile/
-        File documentsDir = new File("/storage/emulated/0/");
-        File gameDir = new File(documentsDir, "VICE");
+        // Keep the game asset pack root in sync with native g_pszStorage.
+        File gameDir = new File("/storage/emulated/0/GTA/");
 
         try {
             if (!gameDir.exists()) {

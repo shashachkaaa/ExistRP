@@ -7,6 +7,8 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import java.io.File;
+import java.util.ArrayList;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
@@ -225,7 +227,27 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    private boolean checkGameFiles() {
+        File root = new File("/storage/emulated/0/GTA/");
+        String[] required = {"SAMP/settings.ini", "SAMP/fonts/arial_bold.ttf", "SAMP/main.scm", "SAMP/script.img", "SAMP/gta.dat"};
+        ArrayList<String> missing = new ArrayList<>();
+        for (String relative : required) {
+            File file = new File(root, relative);
+            if (!file.isFile() || !file.canRead() || file.length() == 0) {
+                missing.add(relative);
+            }
+        }
+        if (missing.isEmpty()) return true;
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("Игровые ресурсы не найдены")
+                .setMessage("Для запуска необходим совместимый игровой кэш GTA SA 2.11 в папке /storage/emulated/0/GTA/.\n\nОтсутствуют или недоступны:\n" + android.text.TextUtils.join("\n", missing))
+                .setPositiveButton("OK", null)
+                .show();
+        return false;
+    }
+
     private void startGame() {
+        if (!checkGameFiles()) return;
         try {
             Log.d("MainActivity", "Starting game");
             Intent gameIntent = new Intent(MainActivity.this, SAMP.class);

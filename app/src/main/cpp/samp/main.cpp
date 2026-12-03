@@ -424,8 +424,8 @@ void LogVoice(const char* fmt, ...)
 
 	if (flLog == nullptr && pszStorage != nullptr)
 	{
-		//sprintf(buffer, "/storage/emulated/0/Android/media/com.gta.game/SAMP/%s", SV::kLogFileName);
-		flLog = fopen(buffer, "w");
+		snprintf(buffer, sizeof(buffer), "%svoice.log", pszStorage);
+		flLog = fopen(buffer, "a");
 	}
 
 	memset(buffer, 0, sizeof(buffer));
