@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Normalize unambiguous local native include paths for case-sensitive builds.
 
-Only existing, tracked headers are eligible; system headers, generated
+Only quoted includes of existing, tracked headers are eligible; system headers, generated
 headers and ambiguous names are left untouched. Preserve source bytes.
 """
 from collections import defaultdict
@@ -35,7 +35,7 @@ for path in sorted(paths):
         continue
     before = file.read_bytes()
     def normalize(match):
-        if (match[2], match[4]) not in ((b'"', b'"'), (b'<', b'>')):
+        if (match[2], match[4]) != (b'"', b'"'):
             return match[0]
         try:
             name = match[3].decode("ascii")
